@@ -1,0 +1,19 @@
+{
+  "name": "html-to-pdf",
+  "version": "1.0.0",
+  "description": "Personal web tool that converts pasted HTML into a downloadable PDF",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["html", "pdf", "puppeteer", "converter"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.6.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

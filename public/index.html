@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to PDF Converter</title>
+  <meta name="description" content="Convert pasted HTML documents into downloadable PDFs">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HTML → PDF</h1>
+      <p class="subtitle">Paste your HTML document and download as PDF</p>
+    </header>
+    
+    <main>
+      <form id="pdfForm">
+        <div class="form-group">
+          <label for="htmlInput">Paste HTML</label>
+          <textarea 
+            id="htmlInput" 
+            name="html" 
+            placeholder="Paste your full HTML document here..."
+            spellcheck="false"
+            required
+          ></textarea>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group filename-group">
+            <label for="filenameInput">Filename</label>
+            <input 
+              type="text" 
+              id="filenameInput" 
+              name="filename" 
+              placeholder="perplexity.pdf"
+              autocomplete="off"
+            >
+          </div>
+          
+          <button type="submit" id="downloadBtn">
+            <span class="btn-text">Download PDF</span>
+            <span class="btn-loading">Generating...</span>
+          </button>
+        </div>
+      </form>
+      
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </main>
+    
+    <footer>
+      <p>Local tool • No data sent externally</p>
+    </footer>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
