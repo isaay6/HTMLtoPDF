@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const filenameInput = document.getElementById('filenameInput');
     const downloadBtn = document.getElementById('downloadBtn');
     const status = document.getElementById('status');
-    const renderContainer = document.getElementById('renderContainer');
 
     function showStatus(message, type) {
         status.textContent = message;
@@ -26,21 +25,11 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.classList.toggle('loading', loading);
     }
 
-    function sanitizeFilename(filename) {
-        if (!filename) return 'documento.pdf';
-        let safe = filename.replace(/[\/\\:*?"<>|]/g, '_');
-        if (!safe.toLowerCase().endsWith('.pdf')) {
-            safe += '.pdf';
-        }
-        return safe;
-    }
-
     async function handleSubmit(e) {
         e.preventDefault();
         hideStatus();
 
         const html = htmlInput.value.trim();
-        const filename = sanitizeFilename(filenameInput.value.trim());
 
         if (!html) {
             showStatus('Por favor, pega el contenido HTML primero.', 'error');
@@ -51,53 +40,78 @@ document.addEventListener('DOMContentLoaded', () => {
         setLoading(true);
 
         try {
-            // Create an iframe to render the HTML properly
-            const iframe = document.createElement('iframe');
-            iframe.style.cssText = 'position:absolute;left:-9999px;width:210mm;height:297mm;border:none;';
-            document.body.appendChild(iframe);
+            // Open a new window with the HTML content
+            const printWindow = window.open('', '_blank', 'width=800,height=600');
 
-            // Write the HTML content to the iframe
-            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-            iframeDoc.open();
-            iframeDoc.write(html);
-            iframeDoc.close();
+            if (!printWindow) {
+                throw new Error('Por favor, permite las ventanas emergentes para esta página');
+            }
 
-            // Wait for content to load
-            await new Promise(resolve => setTimeout(resolve, 500));
+            // Write the HTML with print-optimized styles
+            printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>PDF</title>
+          <style>
+            @media print {
+              @page {
+                size: A4;
+                margin: 12mm;
+              }
+              body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+              }
+            }
+          </style>
+        </head>
+        <body>
+          ${extractBodyContent(html)}
+        </body>
+        </html>
+      `);
+            printWindow.document.close();
 
-            // Configure PDF options
-            const opt = {
-                margin: [12, 12, 12, 12],
-                filename: filename,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                    scale: 2,
-                    useCORS: true,
-                    logging: false,
-                    letterRendering: true
-                },
-                jsPDF: {
-                    unit: 'mm',
-                    format: 'a4',
-                    orientation: 'portrait'
-                },
-                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            // Wait for resources to load
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Trigger print dialog
+            printWindow.focus();
+            printWindow.print();
+
+            // Listen for print dialog close
+            printWindow.onafterprint = () => {
+                printWindow.close();
             };
 
-            // Generate PDF from iframe content
-            await html2pdf().set(opt).from(iframeDoc.body).save();
-
-            // Cleanup
-            document.body.removeChild(iframe);
-
-            showStatus(`✓ Descargado: ${filename}`, 'success');
+            showStatus('✓ Usa "Guardar como PDF" en el diálogo de impresión', 'success');
 
         } catch (error) {
-            console.error('Error generando PDF:', error);
-            showStatus('Error al generar el PDF: ' + error.message, 'error');
+            console.error('Error:', error);
+            showStatus(error.message || 'Error al generar el PDF', 'error');
         } finally {
             setLoading(false);
         }
+    }
+
+    // Extract body content from full HTML or use as-is
+    function extractBodyContent(html) {
+        // Check if it's a full HTML document
+        const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+        if (bodyMatch) {
+            // Also extract head styles
+            const headMatch = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
+            const headContent = headMatch ? headMatch[1] : '';
+
+            // Extract style and link tags from head
+            const styleMatches = headContent.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || [];
+            const linkMatches = headContent.match(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
+
+            return styleMatches.join('\n') + linkMatches.join('\n') + bodyMatch[1];
+        }
+        return html;
     }
 
     form.addEventListener('submit', handleSubmit);
