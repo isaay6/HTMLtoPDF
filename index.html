@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to PDF Converter</title>
+    <meta name="description" content="Convierte documentos HTML a PDF directamente en tu navegador">
+    <link rel="stylesheet" href="styles.css">
+    <!-- html2pdf.js - Client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML → PDF</h1>
+            <p class="subtitle">Pega tu documento HTML y descárgalo como PDF</p>
+        </header>
+
+        <main>
+            <form id="pdfForm">
+                <div class="form-group">
+                    <label for="htmlInput">Pega el HTML</label>
+                    <textarea id="htmlInput" name="html" placeholder="Pega tu documento HTML completo aquí..."
+                        spellcheck="false" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group filename-group">
+                        <label for="filenameInput">Nombre del archivo</label>
+                        <input type="text" id="filenameInput" name="filename" placeholder="documento.pdf"
+                            autocomplete="off">
+                    </div>
+
+                    <button type="submit" id="downloadBtn">
+                        <span class="btn-text">Descargar PDF</span>
+                        <span class="btn-loading">Generando...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+        </main>
+
+        <footer>
+            <p>100% local • Sin servidores • Tu HTML no sale de tu navegador</p>
+        </footer>
+    </div>
+
+    <!-- Hidden container for rendering -->
+    <div id="renderContainer" style="position: absolute; left: -9999px; top: 0;"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,59 +1,24 @@
 # HTML to PDF Converter
 
-A web tool that converts pasted HTML documents into downloadable PDFs.
+Convierte documentos HTML a PDF directamente en tu navegador.
 
-## Quick Start (Local)
+🔗 **[Usar la herramienta](https://isaay6.github.io/HTMLtoPDF/)**
 
-```bash
-npm install
-npm start
-# Open http://localhost:3000
-```
+## Características
 
-## Usage
+- ✅ 100% en el navegador (sin servidores)
+- ✅ Tu HTML nunca sale de tu ordenador
+- ✅ Formato A4 con márgenes de 12mm
+- ✅ Gratis y sin límites
 
-1. Open the web interface
-2. Paste your HTML document into the textarea
-3. Optionally set a custom filename (default: `perplexity.pdf`)
-4. Click **Download PDF**
+## Uso
 
-## Features
+1. Abre la herramienta
+2. Pega tu documento HTML
+3. Haz clic en "Descargar PDF"
 
-- Converts full HTML documents to PDF
-- A4 format with 12mm margins
-- Preserves background colors and images
-- 20-second generation timeout
-- 1MB HTML size limit
+## Tecnología
 
-## Deploy to Render.com
-
-1. Push this repo to GitHub
-2. Go to [render.com](https://render.com) and sign up
-3. Click **New** → **Web Service**
-4. Connect your GitHub repo
-5. Settings:
-   - **Environment**: Docker
-   - **Instance Type**: Free
-6. Click **Create Web Service**
-
-The app will be live at `https://your-app.onrender.com`
-
-> **Note**: Free tier apps sleep after 15 min of inactivity. First request may take ~30s.
-
-## API
-
-### `POST /api/pdf`
-
-```json
-{ "html": "<html>...</html>", "filename": "output.pdf" }
-```
-
-### `GET /health`
-
-Returns `{ "status": "ok" }`
-
-## Tech Stack
-
-- Node.js + Express
-- Puppeteer (Chromium-based PDF rendering)
-- Docker for cloud deployment
+- html2pdf.js para generación de PDF
+- HTML/CSS/JS puro
+- Alojado en GitHub Pages
